@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b5d"><meta name="description" content="Aplikasi Jurnal Mengajar Guru SMK">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>Jurnal Mengajar SMK</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">JM</div><div><b>Jurnal Mengajar</b><small>Guru Sekolah Menengah Kejuruan</small></div></div><button id="installBtn" class="btn light hidden">Install Aplikasi</button></header>
+<div class="shell">
+<aside class="sidebar">
+<div class="school" id="schoolLabel">SMK • Jurnal Guru</div>
+<button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+<button class="nav" data-page="entry">＋ <span>Input Jurnal</span></button>
+<button class="nav" data-page="records">▤ <span>Data Jurnal</span></button>
+<button class="nav" data-page="reports">▧ <span>Laporan & Cetak</span></button>
+<button class="nav" data-page="settings">⚙ <span>Pengaturan</span></button>
+<div class="side-note">Data tersimpan di perangkat ini. Lakukan backup secara berkala.</div>
+</aside>
+<main>
+<section id="dashboard" class="page active">
+<div class="page-head"><div><p class="eyebrow">RUANG KERJA GURU</p><h1>Dashboard</h1><p class="muted">Pantau aktivitas pembelajaran dan jurnal mengajar Anda.</p></div><button class="btn primary" onclick="showPage('entry')">＋ Jurnal Baru</button></div>
+<div class="stats"><article><span>Total Jurnal</span><strong id="statTotal">0</strong><small>Seluruh catatan tersimpan</small></article><article><span>Bulan Ini</span><strong id="statMonth">0</strong><small>Catatan pada bulan berjalan</small></article><article><span>Kelas Diampu</span><strong id="statClasses">0</strong><small>Kelas berbeda</small></article><article><span>Mapel</span><strong id="statSubjects">0</strong><small>Mata pelajaran tercatat</small></article></div>
+<div class="panel"><div class="panel-title"><div><h2>Jurnal Terbaru</h2><p class="muted">Lima catatan terakhir</p></div><button class="btn outline" onclick="showPage('records')">Lihat semua</button></div><div id="recentList" class="table-wrap"></div></div>
+<div class="notice"><b>Tips:</b> Isi jurnal setelah pembelajaran selesai. Anda dapat mencetak laporan dalam format PDF ukuran A4 melalui menu Laporan & Cetak.</div>
+</section>
+<section id="entry" class="page">
+<div class="page-head"><div><p class="eyebrow">CATATAN PEMBELAJARAN</p><h1 id="formTitle">Input Jurnal Mengajar</h1><p class="muted">Lengkapi informasi pelaksanaan pembelajaran.</p></div></div>
+<form id="journalForm" class="panel form-grid">
+<input type="hidden" id="editId">
+<div class="section-label">A. Identitas Pertemuan</div>
+<label>Tanggal pembelajaran *<input type="date" id="date" required></label>
+<label>Hari / Pertemuan<input id="meeting" placeholder="Contoh: Senin / Pertemuan ke-3"></label>
+<label>Mata pelajaran *<input id="subject" required placeholder="Nama mata pelajaran"></label>
+<label>Kelas *<input id="className" required placeholder="Contoh: XI DKV 1"></label>
+<label>Fase<select id="phase"><option value="">Pilih fase</option><option>E</option><option>F</option><option>Lainnya</option></select></label>
+<label>Konsentrasi keahlian / Jurusan<input id="major" placeholder="Contoh: Desain Komunikasi Visual"></label>
+<label>Jam ke / Alokasi waktu<input id="duration" placeholder="Contoh: 1–3 / 3 JP"></label>
+<label>Jumlah peserta didik hadir<input type="number" min="0" id="attendance" placeholder="Jumlah siswa"></label>
+<div class="section-label">B. Perencanaan Pembelajaran</div>
+<label class="wide">Capaian Pembelajaran (CP)<textarea id="cp" rows="2" placeholder="Tuliskan CP yang relevan (dapat disesuaikan)"></textarea></label>
+<label class="wide">Tujuan Pembelajaran (TP)<textarea id="tp" rows="2" placeholder="Tujuan yang ingin dicapai pada pertemuan ini"></textarea></label>
+<label class="wide">Materi / Topik Pembelajaran *<textarea id="topic" rows="2" required placeholder="Materi yang dipelajari"></textarea></label>
+<label class="wide">Model / Metode / Media Pembelajaran<textarea id="method" rows="2" placeholder="Contoh: Problem Based Learning, diskusi, LKPD, proyektor"></textarea></label>
+<div class="section-label">C. Pelaksanaan Pembelajaran</div>
+<label class="wide">Kegiatan Pendahuluan<textarea id="opening" rows="2" placeholder="Orientasi, apersepsi, motivasi, penyampaian tujuan"></textarea></label>
+<label class="wide">Kegiatan Inti<textarea id="core" rows="3" placeholder="Aktivitas guru dan peserta didik, eksplorasi, praktik, kolaborasi"></textarea></label>
+<label class="wide">Kegiatan Penutup<textarea id="closing" rows="2" placeholder="Simpulan, umpan balik, refleksi, penutup"></textarea></label>
+<div class="section-label">D. Pembelajaran Mendalam (opsional)</div>
+<label>Berkesadaran<textarea id="aware" rows="2" placeholder="Bagaimana murid memahami tujuan dan mengelola proses belajar?"></textarea></label>
+<label>Bermakna<textarea id="meaning" rows="2" placeholder="Kaitan materi dengan kehidupan atau dunia kerja"></textarea></label>
+<label>Menggembirakan<textarea id="joy" rows="2" placeholder="Aktivitas yang membuat pembelajaran positif dan menantang"></textarea></label>
+<label class="wide">Dimensi Profil Lulusan<select id="profile" multiple size="4"><option>Keimanan dan ketakwaan terhadap Tuhan YME</option><option>Kewargaan</option><option>Penalaran kritis</option><option>Kreativitas</option><option>Kolaborasi</option><option>Kemandirian</option><option>Kesehatan</option><option>Komunikasi</option></select><small class="hint">Gunakan Ctrl (komputer) atau tekan beberapa pilihan (HP mendukung pemilihan jamak).</small></label>
+<div class="section-label">E. Asesmen, Refleksi, dan Tindak Lanjut</div>
+<label>Jenis asesmen<select id="assessment"><option value="">Pilih jenis asesmen</option><option>Diagnostik</option><option>Formatif</option><option>Sumatif</option><option>Unjuk kerja / Praktik</option><option>Proyek / Produk</option><option>Lainnya</option></select></label>
+<label>Teknik / Instrumen asesmen<input id="instrument" placeholder="Observasi, tes, rubrik, kuis, produk"></label>
+<label class="wide">Hasil asesmen / Capaian peserta didik<textarea id="result" rows="2" placeholder="Ringkasan hasil belajar atau ketercapaian tujuan"></textarea></label>
+<label class="wide">Refleksi guru / Kendala<textarea id="reflection" rows="2" placeholder="Hal yang berjalan baik dan hal yang perlu diperbaiki"></textarea></label>
+<label class="wide">Tindak lanjut<textarea id="followup" rows="2" placeholder="Remedial, pengayaan, pendampingan, atau rencana pertemuan berikutnya"></textarea></label>
+<div class="actions wide"><button type="button" class="btn outline" id="resetForm">Kosongkan</button><button class="btn primary" type="submit">Simpan Jurnal</button></div>
+</form>
+</section>
+<section id="records" class="page">
+<div class="page-head"><div><p class="eyebrow">ARSIP PEMBELAJARAN</p><h1>Data Jurnal</h1><p class="muted">Cari, ubah, hapus, atau cetak catatan.</p></div><button class="btn primary" onclick="showPage('entry')">＋ Tambah</button></div>
+<div class="panel filters"><input id="search" placeholder="Cari materi, mapel, kelas..."><input type="month" id="filterMonth"><button class="btn outline" id="clearFilter">Reset Filter</button></div>
+<div class="panel"><div id="recordList" class="table-wrap"></div></div>
+</section>
+<section id="reports" class="page">
+<div class="page-head"><div><p class="eyebrow">REKAPITULASI</p><h1>Laporan & Cetak</h1><p class="muted">Pilih periode untuk membuat laporan siap cetak A4 atau PDF.</p></div></div>
+<div class="panel form-grid">
+<label>Jenis laporan<select id="reportType"><option value="month">Bulanan</option><option value="range">Rentang tanggal</option><option value="all">Semua jurnal</option></select></label>
+<label>Bulan laporan<input type="month" id="reportMonth"></label>
+<label>Dari tanggal<input type="date" id="fromDate"></label><label>Sampai tanggal<input type="date" id="toDate"></label>
+<label>Mata pelajaran (opsional)<input id="reportSubject" placeholder="Semua mata pelajaran"></label>
+<label>Kelas (opsional)<input id="reportClass" placeholder="Semua kelas"></label>
+<div class="actions wide"><button class="btn primary" id="previewReport">Tampilkan Laporan</button><button class="btn outline" id="printReport">Cetak / Simpan PDF A4</button></div>
+</div>
+<div id="reportPreview" class="panel report-preview"><p class="muted">Pilih periode lalu tekan Tampilkan Laporan.</p></div>
+</section>
+<section id="settings" class="page">
+<div class="page-head"><div><p class="eyebrow">PENGATURAN APLIKASI</p><h1>Profil & Data</h1><p class="muted">Atur identitas yang tampil pada laporan.</p></div></div>
+<div class="panel form-grid">
+<div class="section-label">Identitas Guru dan Sekolah</div>
+<label>Nama guru<input id="teacher" placeholder="Nama lengkap dan gelar"></label><label>NIP / NUPTK<input id="nip" placeholder="Opsional"></label>
+<label>Nama sekolah<input id="school" placeholder="Nama SMK"></label><label>Kepala sekolah<input id="principal" placeholder="Nama kepala sekolah"></label>
+<label>Tahun ajaran<input id="year" placeholder="Contoh: 2026/2027"></label><label>Semester<select id="semester"><option>Ganjil</option><option>Genap</option></select></label>
+<label>Kabupaten / Kota<input id="city" placeholder="Contoh: Lamongan"></label><label>Nama wali / koordinator (opsional)<input id="coordinator" placeholder="Nama"></label>
+<div class="actions wide"><button class="btn primary" id="saveSettings">Simpan Profil</button></div>
+<div class="section-label">Cadangkan dan Pulihkan Data</div>
+<p class="muted wide">Backup menyimpan profil dan seluruh jurnal dalam satu file JSON. Simpan file tersebut di tempat aman atau cloud pribadi.</p>
+<div class="actions wide"><button class="btn outline" id="exportData">Unduh Backup Data</button><label class="btn outline filebtn">Pulihkan Backup<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="btn danger" id="deleteAll">Hapus Semua Jurnal</button></div>
+<p class="hint wide">Aplikasi menyimpan data secara lokal di browser/perangkat. Data tidak otomatis tersinkron ke perangkat lain.</p>
+</div>
+</section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<footer class="app-footer">Jurnal Mengajar Guru SMK • Aplikasi mandiri, data tersimpan di perangkat</footer>
+<script src="app.js"></script>
+</body></html>

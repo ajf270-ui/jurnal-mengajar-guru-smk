@@ -1,0 +1,35 @@
+JURNAL MENGAJAR GURU SMK
+========================
+
+ISI PAKET
+- index.html : aplikasi utama
+- style.css  : tampilan responsif dan format cetak A4
+- app.js     : fungsi aplikasi dan penyimpanan data
+- manifest.json, sw.js, icon.svg : dukungan instalasi PWA/offline
+
+CARA MENJALANKAN
+1. Ekstrak ZIP ke sebuah folder.
+2. Untuk mencoba di komputer, buka index.html pada browser modern.
+3. Untuk memasang sebagai aplikasi Android, unggah seluruh isi folder ke hosting HTTPS (misalnya GitHub Pages).
+4. Buka alamat website tersebut melalui Chrome Android.
+5. Pilih menu browser > "Tambahkan ke layar utama" atau tekan tombol "Install Aplikasi" jika tersedia.
+6. Setelah dibuka dan aset tersimpan, aplikasi dapat digunakan offline.
+
+CETAK PDF A4
+1. Buka menu Laporan & Cetak.
+2. Pilih jenis dan periode laporan.
+3. Tekan Tampilkan Laporan.
+4. Tekan Cetak / Simpan PDF A4.
+5. Pada dialog cetak browser, pilih "Save as PDF", ukuran kertas A4, dan simpan.
+
+PENYIMPANAN DAN BACKUP
+- Jurnal disimpan di penyimpanan lokal browser/perangkat.
+- Tidak memerlukan akun, API key, atau biaya server.
+- Data tidak otomatis sinkron antarperangkat.
+- Gunakan menu Pengaturan > Unduh Backup Data secara berkala.
+- Pulihkan file JSON melalui menu Pulihkan Backup.
+
+CATATAN
+- Aplikasi merupakan alat administrasi jurnal yang fleksibel, bukan aplikasi resmi pemerintah.
+- Guru perlu menyesuaikan CP, TP, asesmen, dan dimensi profil lulusan dengan dokumen kurikulum operasional sekolah serta mata pelajaran masing-masing.
+- Instalasi PWA membutuhkan hosting HTTPS. Membuka file HTML langsung tidak memasang aplikasi ke Android.
